@@ -9,7 +9,7 @@ import time
 
 from flask import Flask, jsonify
 
-APP_NAME = "map-project"
+APP_NAME = "gradebook"
 APP_VERSION = "0.1.0"
 
 STARTED_AT = time.monotonic()
@@ -66,8 +66,8 @@ def home():
 <html lang="ro"><head><meta charset="utf-8"><title>{APP_NAME}</title></head>
 <body>
 <h1>{APP_NAME}</h1>
-<p>Autor: NUME PRENUME, grupa GRUPA</p>
-<p>Tema: NUMARUL TEMEI</p>
+<p>Autor: Cocea Vlad Stefan, grupa 1.1</p>
+<p>Tema: 3 - Catalog de note</p>
 <p>Versiune: {APP_VERSION}, commit {commit}</p>
 </body></html>"""
 

@@ -6,6 +6,7 @@ venv/
 .pytest_cache/
 .coverage
 coverage/
+.idea/
 
 # Secrete. Nu comiteti niciodata credentiale.
 .env

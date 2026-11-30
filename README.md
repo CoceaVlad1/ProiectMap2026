@@ -1,34 +1,36 @@
-# [Titlul proiectului]
+# Catalog de note
 
 Proiect individual la disciplina Metode avansate de programare, anul universitar 2026-2027.
 
 ## Autor
 
-- **Nume:** [Nume Prenume]
-- **Grupa:** [grupa]
-- **Marca:** [marca]
-- **Tema:** [numarul temei] - [titlul temei]
+- **Nume:** Cocea Vlad Stefan
+- **Grupa:** 1.1
+- **Marca:** LH715675
+- **Tema:** 3 - Catalog de note
 
 ## Descriere
 
-[Doua-trei propozitii despre ce face aplicatia si ce problema rezolva.]
+Serviciu web care tine un catalog de note: studenti, notele lor pe discipline si mediile rezultate.
+Ofera un raport pe student, cu toate notele si media generala, si un raport pe disciplina, cu media,
+minimul, maximul si numarul de note. Datele se pastreaza in memorie.
 
 ## Tehnologii
 
-Python 3.13 cu Flask
+Python 3.13 cu Flask, servit de gunicorn intr-un container Docker.
 
 ## Rulare
 
 ```
-docker build -t map-proiect .
-docker run -d -p 8080:8080 map-proiect
+docker build -t catalog-note .
+docker run -d -p 8080:8080 catalog-note
 ```
 
 Aplicatia asculta pe portul 8080. Verificati:
 
 ```
-curl http://localhost:8080/health
-curl http://localhost:8080/version
+curl.exe http://localhost:8080/health
+curl.exe http://localhost:8080/version
 ```
 
 ## Testare
@@ -46,8 +48,11 @@ python -m pytest --cov=src
 | `/version` | GET | Versiunea si commit-ul din care a fost construita imaginea |
 | `/` | GET | Pagina de prezentare |
 | `/reset` | POST | Goleste datele din memorie |
-| [ruta temei] | [metoda] | [descriere] |
+
+Rutele temei (`/students`, `/grades`, `/students/{id}/grades`, `/report`) se adauga pe parcurs.
 
 ## Decizii de implementare
 
-[Doua-trei decizii tehnice pe care le-ati luat si motivul fiecareia.]
+- Imaginea Docker este publicata automat de GitHub Actions in GHCR, doar dupa ce testele trec.
+- Campul `commit` din `/version` primeste SHA-ul scurt (7 caractere) al commit-ului, calculat in
+  workflow si transmis la build ca argument.
