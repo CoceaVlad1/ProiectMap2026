@@ -8,9 +8,10 @@ RUN python -m venv /opt/venv \
 
 # Etapa 2 - executie. Primeste doar mediul virtual si codul sursa.
 FROM python:3.13-slim
-LABEL org.opencontainers.image.title="MAP proiect" \
-      org.opencontainers.image.authors="Nume Prenume <email@student.upt.ro>" \
-      org.opencontainers.image.source="https://github.com/utilizator/repo"
+LABEL org.opencontainers.image.title="Catalog de note" \
+      org.opencontainers.image.description="MAP 2026-2027, tema 3 - Catalog de note" \
+      org.opencontainers.image.authors="Cocea Vlad Stefan <vlad-stefan.cocea@student.upt.ro>" \
+      org.opencontainers.image.source="https://github.com/CoceaVlad1/ProiectMap2026"
 
 ARG COMMIT=dev
 ARG BUILT_AT=unknown

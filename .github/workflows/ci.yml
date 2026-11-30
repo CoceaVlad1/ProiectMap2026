@@ -31,6 +31,14 @@ jobs:
       packages: write
     steps:
       - uses: actions/checkout@v4
+      # GHCR accepts only lowercase image names, while the repository name has capitals.
+      # The contract asks for the short commit SHA and the build moment in ISO 8601.
+      - name: Compute image name, short SHA and build time
+        id: meta
+        run: |
+          echo "image=ghcr.io/${GITHUB_REPOSITORY,,}" >> "$GITHUB_OUTPUT"
+          echo "sha_short=${GITHUB_SHA::7}" >> "$GITHUB_OUTPUT"
+          echo "built_at=$(date -u +%Y-%m-%dT%H:%M:%SZ)" >> "$GITHUB_OUTPUT"
       - uses: docker/login-action@v3
         with:
           registry: ghcr.io
@@ -40,7 +48,9 @@ jobs:
         with:
           context: .
           push: true
-          tags: ghcr.io/${{ github.repository }}:latest
+          tags: |
+            ${{ steps.meta.outputs.image }}:latest
+            ${{ steps.meta.outputs.image }}:${{ steps.meta.outputs.sha_short }}
           build-args: |
-            COMMIT=${{ github.sha }}
-            BUILT_AT=${{ github.event.repository.updated_at }}
+            COMMIT=${{ steps.meta.outputs.sha_short }}
+            BUILT_AT=${{ steps.meta.outputs.built_at }}
